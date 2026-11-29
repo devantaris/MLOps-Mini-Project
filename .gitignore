@@ -1,0 +1,6 @@
+G085_MP175.zip
+.venv/
+__pycache__/
+mlruns/
+mlartifacts/
+.pytest_cache/
