@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp175-svc
+spec:
+  selector:
+    app: mp175-api
+  ports:
+    - port: 80
+      targetPort: 8000
