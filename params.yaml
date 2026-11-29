@@ -35,7 +35,7 @@ cleaning:
   drop_duplicates: true
   fix_unit_mixup: true
   replace_sentinel_with_nan: true
-  drop_stuck_sensor: false
+  fix_stuck_sensor: true
   fix_target_typos: true
   fix_spelling_variants: true
 
