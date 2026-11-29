@@ -1,2 +1,84 @@
 data:
   train_sha256: b00d7814585ef68d566a6dd8f5dc3bc2e3adcd59ddb57c772900076c8d2a3018
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  target: litres_per_day
+  id_col: record_id
+  date_col: date
+  group_col: zone
+  features:
+    - highway_distance_km
+    - nearby_pumps
+    - price_rs
+    - trucks_passing
+    - temp_c
+    - staff
+    - ownership
+    - zone
+  numeric_features:
+    - highway_distance_km
+    - nearby_pumps
+    - price_rs
+    - trucks_passing
+    - temp_c
+    - staff
+  categorical_features:
+    - ownership
+    - zone
+
+reports:
+  data_checks_path: reports/data_checks.json
+  findings_path: reports/findings.yaml
+
+cleaning:
+  drop_duplicates: true
+  fix_unit_mixup: true
+  replace_sentinel_with_nan: true
+  drop_stuck_sensor: false
+  fix_target_typos: true
+  fix_spelling_variants: true
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp175_jaipur_fuel_sales
+  registered_model_name: mp175_fuel_sales_model
+  champion_alias: champion
+
+training:
+  random_state: 42
+  runs:
+    - name: ridge_baseline
+      model_type: ridge
+      params:
+        alpha: 1.0
+    - name: random_forest_v1
+      model_type: random_forest
+      params:
+        n_estimators: 200
+        max_depth: 12
+        min_samples_leaf: 2
+        random_state: 42
+    - name: hist_gradient_boosting
+      model_type: hist_gradient_boosting
+      params:
+        max_iter: 200
+        learning_rate: 0.05
+        max_depth: 5
+        random_state: 42
+    - name: gradient_boosting
+      model_type: gradient_boosting
+      params:
+        n_estimators: 200
+        learning_rate: 0.05
+        max_depth: 4
+        random_state: 42
+
+monitoring:
+  psi_bins: 10
+  retrain_later_split: 0.7
+  promotion_min_improvement: 0.05
+
+outputs:
+  champion_model_path: models/model.joblib
+  holdout_predictions_path: predictions/holdout_predictions.csv

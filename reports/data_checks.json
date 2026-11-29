@@ -1,0 +1,73 @@
+{
+  "train_rows": 1000,
+  "later_rows": 300,
+  "holdout_rows": 250,
+  "data_issues": {
+    "leaking_column": {
+      "present": false,
+      "column": null
+    },
+    "unit_mixup": {
+      "present": false,
+      "column": null,
+      "group_value": null,
+      "factor": null
+    },
+    "sentinel_value": {
+      "present": true,
+      "column": "trucks_passing",
+      "value": 9999,
+      "count": 30
+    },
+    "duplicate_rows": {
+      "present": false,
+      "count": null
+    },
+    "stuck_sensor": {
+      "present": true,
+      "column": "staff",
+      "start_date": "2026-03-26",
+      "end_date": "2026-04-16",
+      "stuck_value": 5.0,
+      "row_count": 128,
+      "distinct_days": 22
+    },
+    "target_typos": {
+      "present": true,
+      "count": 11,
+      "gap_below": 31244.0,
+      "gap_above": 98840.0,
+      "gap_ratio": 3.1635
+    },
+    "spelling_variants": {
+      "present": true,
+      "column": "ownership",
+      "true_levels": 3,
+      "raw_unique_count": 19,
+      "clean_levels": [
+        "cooperative",
+        "private",
+        "public_sector"
+      ],
+      "variants_seen": [
+        " cooperative",
+        " private",
+        " public_sector",
+        "COOPERATIVE",
+        "Cooperative",
+        "PRIVATE",
+        "PUBLIC_SECTOR",
+        "Private",
+        "Public_Sector",
+        "coo.",
+        "cooperative ",
+        "pri.",
+        "private ",
+        "pub.",
+        "public sector",
+        "public_sector "
+      ],
+      "all_mapped_to_later": false
+    }
+  }
+}
